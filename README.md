@@ -52,8 +52,10 @@ comparisons use the training/development split only. See
 - `milestone/`: report source, references, figures, and compiled PDF.
 - `data/raw/download_manifest.json` and `data/raw/salary_cap_history.csv`:
   source metadata and salary-cap history.
-- Raw and processed datasets, checkpoints, and detailed prediction outputs
-  are kept out of this portfolio repository.
+- A curated aggregate-results snapshot from the latest development run is in
+  `results/development/multitask_profile/20261126_134225_952836/`. Raw and
+  processed datasets, checkpoints, and player-level prediction/neighbor files
+  remain out of this portfolio repository.
 - `data/raw/salary_cap_history.csv`: target-season salary-cap values used for
   nominal salary-share normalization, sourced from Basketball-Reference.
 

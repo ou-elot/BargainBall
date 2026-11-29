@@ -1,0 +1,67 @@
+{
+  "tier_feature": "prior-season PIE",
+  "tier_boundary_fit": "training split only",
+  "training_quantile_boundaries": {
+    "0.2": 0.064,
+    "0.4": 0.081,
+    "0.6": 0.097,
+    "0.8": 0.116
+  },
+  "training_tiers": [
+    {
+      "prior_pie_tier": "lowest",
+      "training_rows": 1545,
+      "training_share": 0.1958174904942966,
+      "prior_pie_min": -2.0,
+      "prior_pie_median": 0.05,
+      "prior_pie_max": 0.063
+    },
+    {
+      "prior_pie_tier": "lower-middle",
+      "training_rows": 1519,
+      "training_share": 0.19252217997465146,
+      "prior_pie_min": 0.064,
+      "prior_pie_median": 0.073,
+      "prior_pie_max": 0.08
+    },
+    {
+      "prior_pie_tier": "upper-middle",
+      "training_rows": 1642,
+      "training_share": 0.20811153358681875,
+      "prior_pie_min": 0.081,
+      "prior_pie_median": 0.088,
+      "prior_pie_max": 0.096
+    },
+    {
+      "prior_pie_tier": "high",
+      "training_rows": 1552,
+      "training_share": 0.19670468948035488,
+      "prior_pie_min": 0.097,
+      "prior_pie_median": 0.105,
+      "prior_pie_max": 0.115
+    },
+    {
+      "prior_pie_tier": "highest",
+      "training_rows": 1632,
+      "training_share": 0.20684410646387832,
+      "prior_pie_min": 0.116,
+      "prior_pie_median": 0.134,
+      "prior_pie_max": 1.077
+    }
+  ],
+  "development_rows": 1691,
+  "development_tier_counts": {
+    "lowest": 341,
+    "lower-middle": 308,
+    "upper-middle": 345,
+    "high": 345,
+    "highest": 352
+  },
+  "test_split_loaded": false,
+  "model_retrained_or_reweighted": false,
+  "files": [
+    "training_prior_pie_tiers.csv",
+    "development_metrics_by_prior_pie_tier.csv",
+    "development_tail_error_audit.csv"
+  ]
+}

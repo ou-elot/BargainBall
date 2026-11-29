@@ -1,0 +1,3 @@
+method,rows,mae_cap_percentage_points,median_absolute_error_cap_points,rmse_cap_percentage_points
+Ridge salary model,55,3.2765877431991086,2.4002575457836324,4.325093281377673
+Historical-comp median,55,4.263590519257754,3.671539335149804,5.74943743513354

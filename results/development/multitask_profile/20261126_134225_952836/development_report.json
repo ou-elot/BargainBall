@@ -1,0 +1,202 @@
+{
+  "architecture": "single shared NumPy MLP with one linear output per target",
+  "layer_dims": [
+    22,
+    64,
+    32,
+    16
+  ],
+  "target_order": [
+    "pie",
+    "ws_48",
+    "bpm",
+    "ts_percent",
+    "usg_percent",
+    "trb_percent",
+    "ast_percent",
+    "stl_percent",
+    "blk_percent",
+    "tov_percent",
+    "x3p_ar",
+    "f_tr",
+    "e_fg_percent",
+    "x3p_percent",
+    "ft_percent",
+    "minutes"
+  ],
+  "skill_pca_target_order": [
+    "pie",
+    "ws_48",
+    "bpm",
+    "ts_percent",
+    "usg_percent",
+    "trb_percent",
+    "ast_percent",
+    "stl_percent",
+    "blk_percent",
+    "tov_percent",
+    "x3p_ar",
+    "f_tr",
+    "e_fg_percent"
+  ],
+  "selected_dropout": 0.1,
+  "best_epoch": 66,
+  "development_target_metrics": [
+    {
+      "target": "pie",
+      "rows": 1691,
+      "model_rmse": 0.03627335575120885,
+      "model_mae": 0.02042890102442676,
+      "persistence_rmse": 0.04583580213052403,
+      "persistence_mae": 0.022837965700768775
+    },
+    {
+      "target": "ws_48",
+      "rows": 1691,
+      "model_rmse": 0.07124982209779182,
+      "model_mae": 0.04345473193008277,
+      "persistence_rmse": 0.08279334172185175,
+      "persistence_mae": 0.05014488468361917
+    },
+    {
+      "target": "bpm",
+      "rows": 1691,
+      "model_rmse": 3.1512008834104863,
+      "model_mae": 1.976533760670063,
+      "persistence_rmse": 3.70393688295035,
+      "persistence_mae": 2.2490833826138377
+    },
+    {
+      "target": "ts_percent",
+      "rows": 1688,
+      "model_rmse": 0.07986833772411091,
+      "model_mae": 0.04957796878831864,
+      "persistence_rmse": 0.08730039182227234,
+      "persistence_mae": 0.054165284360189574
+    },
+    {
+      "target": "usg_percent",
+      "rows": 1691,
+      "model_rmse": 3.2153221656962687,
+      "model_mae": 2.395777739654161,
+      "persistence_rmse": 3.67944969916765,
+      "persistence_mae": 2.5580721466587817
+    },
+    {
+      "target": "trb_percent",
+      "rows": 1691,
+      "model_rmse": 2.40196591190076,
+      "model_mae": 1.641574294231804,
+      "persistence_rmse": 2.4532000366602595,
+      "persistence_mae": 1.5670017740981668
+    },
+    {
+      "target": "ast_percent",
+      "rows": 1691,
+      "model_rmse": 4.766624209593478,
+      "model_mae": 3.314603891757821,
+      "persistence_rmse": 5.321867788597722,
+      "persistence_mae": 3.4130691898285037
+    },
+    {
+      "target": "stl_percent",
+      "rows": 1691,
+      "model_rmse": 0.6528385960254,
+      "model_mae": 0.4310780862770683,
+      "persistence_rmse": 0.7880726776379849,
+      "persistence_mae": 0.47989355410999407
+    },
+    {
+      "target": "blk_percent",
+      "rows": 1691,
+      "model_rmse": 0.9923797682261531,
+      "model_mae": 0.6318726695198886,
+      "persistence_rmse": 1.0211425518392712,
+      "persistence_mae": 0.6201064458900059
+    },
+    {
+      "target": "tov_percent",
+      "rows": 1689,
+      "model_rmse": 4.290218779729998,
+      "model_mae": 2.7950795128354593,
+      "persistence_rmse": 5.337535348806898,
+      "persistence_mae": 3.16364712847839
+    },
+    {
+      "target": "x3p_ar",
+      "rows": 1687,
+      "model_rmse": 0.16117080977396125,
+      "model_mae": 0.12513232975630142,
+      "persistence_rmse": 0.09887953488206934,
+      "persistence_mae": 0.06389626556016598
+    },
+    {
+      "target": "f_tr",
+      "rows": 1687,
+      "model_rmse": 0.17175205507675695,
+      "model_mae": 0.1053488015940001,
+      "persistence_rmse": 0.16923247357592444,
+      "persistence_mae": 0.09225133372851214
+    },
+    {
+      "target": "e_fg_percent",
+      "rows": 1687,
+      "model_rmse": 0.08466947958628279,
+      "model_mae": 0.053041658672625634,
+      "persistence_rmse": 0.09156997900582617,
+      "persistence_mae": 0.05695435684647303
+    },
+    {
+      "target": "x3p_percent",
+      "rows": 1423,
+      "model_rmse": 0.12046045326571334,
+      "model_mae": 0.08156200658778645,
+      "persistence_rmse": 0.15512001564947983,
+      "persistence_mae": 0.09052143359100492
+    },
+    {
+      "target": "ft_percent",
+      "rows": 1625,
+      "model_rmse": 0.1190062341067319,
+      "model_mae": 0.08244543347889732,
+      "persistence_rmse": 0.13324978972418103,
+      "persistence_mae": 0.08452430769230769
+    },
+    {
+      "target": "minutes",
+      "rows": 1691,
+      "model_rmse": 598.7344099454258,
+      "model_mae": 484.0147783653589,
+      "persistence_rmse": 677.5360340741688,
+      "persistence_mae": 512.7167356593732
+    }
+  ],
+  "profile_pca_metrics": {
+    "skill_targets": [
+      "pie",
+      "ws_48",
+      "bpm",
+      "ts_percent",
+      "usg_percent",
+      "trb_percent",
+      "ast_percent",
+      "stl_percent",
+      "blk_percent",
+      "tov_percent",
+      "x3p_ar",
+      "f_tr",
+      "e_fg_percent"
+    ],
+    "training_complete_profiles": 7873,
+    "development_complete_profiles": 1689,
+    "pca_components_retained": 9,
+    "pca_variance_retained": 0.9602634345920561,
+    "predicted_profile_coordinate_rmse": 0.8927536991080934,
+    "persistence_profile_coordinate_rmse": 0.9713670393140029,
+    "interpretation": "Coordinate errors are in the training-fitted PCA scale; nearest-neighbor distance uses retained profile coordinates."
+  },
+  "development_players_with_any_historical_profile_comp": 1020,
+  "development_bench_to_starter_comp_rows": 7230,
+  "test_evaluated": false,
+  "results_directory": "results\\development\\multitask_profile\\20261126_134225_952836"
+}
