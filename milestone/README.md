@@ -19,13 +19,11 @@ test split.
 
 ## Rebuild
 
-The checked-in PDF is ready to view. Rebuilding requires the local prepared data,
-models, and results referenced by `build_report.py`; those generated artifacts
-are not included here. With them available, run:
-
-```powershell
-python milestone/build_report.py
-```
+The checked-in PDF is ready to view. The source `.tex`, bibliography, style,
+figure, and provenance record are included. Generated model/data artifacts used
+to produce the report are not included; use the notebooks in `analysis/` for the
+project workflow. For a LaTeX rebuild, upload the listed source files to
+Overleaf as described below.
 
 ## Overleaf
 

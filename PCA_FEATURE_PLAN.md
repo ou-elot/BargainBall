@@ -1,9 +1,9 @@
 # Broader PCA feature design: proposed starting point
 
-**Later design decision:** the current chosen composite uses four inputs:
-PIE, WS/48, BPM, and predicted next-season total minutes. See
-`README_FOUR_STAT.md`. The raw-stat audit below is retained as exploratory
-background, rather than the active model specification.
+**Later design decision:** the active model predicts a broad skill profile and
+uses a training-fitted PCA representation; see `README_PROFILE_MODEL.md`. The
+raw-stat audit below is retained as exploratory background, rather than the
+active model specification.
 
 ## Recommendation
 
@@ -45,7 +45,7 @@ does not represent total season value.
 
 ## Training-only audit
 
-`audit_pca_features.py` matched the original training examples to their actual
+The audit in `analysis/07_data_audits.ipynb` matched the original training examples to their actual
 next-season Basketball-Reference records by player ID and season. It compared
 all candidates on the same 7,888 training examples with defined rate targets
 and finite raw statistics. No development or test scores were used.

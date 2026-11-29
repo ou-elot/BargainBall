@@ -34,12 +34,12 @@ These role thresholds are descriptive filters, not model inputs.
 
 ## Current development run
 
-The November 25, 2026 run retained 9 PCA components (96.03% of training
+The November 26, 2026 run retained 9 PCA components (96.03% of training
 variance). Development PCA-coordinate RMSE was 0.8928 for the model versus
 0.9714 for the prior-season persistence profile. The run produced 7,230
 bench-to-starter comp rows; salary and minutes do not affect their distances.
 Detailed per-target metrics, predictions, and comp lists are in
-`results/development/multitask_profile/20261125_111617_124760/`.
+`results/development/multitask_profile/20261126_134225_952836/`.
 
 To inspect performance by prior-season production tier and the contribution
 from extreme errors, use the tier-audit section in notebook 03.
@@ -101,8 +101,8 @@ Run notebooks `01_data_preparation.ipynb` through
 `08_optional_exploratory_analyses.ipynb` in order. Data rebuilding is opt-in in notebook 01,
 experiment reruns are opt-in in notebook 06, and downloads/audit writes are
 opt-in in notebook 07. Notebook 02 trains the primary model and displays saved
-diagnostic figures inline. Older Python scripts are retained as reference
-copies; optional legacy comps and clustering workflows are in notebook 08.
+diagnostic figures inline. Optional legacy comps and clustering workflows are
+in notebook 08; standalone Python script copies are not maintained.
 
 Optional low-game sensitivity run and comparison:
 
