@@ -71,18 +71,18 @@ Detailed results are saved in
 The saved sensitivity comparison and the legacy architecture experiment
 summaries are reviewed together in `analysis/06_model_experiments.ipynb`.
 
-## Earlier salary-model experiment
+## Salary model
 
-`analysis/04_salary_model.ipynb` fits an earlier Ridge regression to log
-salary-cap share using forecast production, age, position, prior games/minutes,
-and target season. It excludes prior salary and hometown. Training production
-features are generated out-of-fold; source-review-flagged salaries are
-excluded. On 1,597 eligible development rows, the model's mean absolute error
-was 3.83 salary-cap percentage points versus 5.19 for the nearest-comp median.
-This is an exploratory result on the development split, not a chronological
-future-season test. The OOF folds are random, so a time-ordered backtest is
-needed before treating the improvement as evidence of future performance.
-The test split was not loaded.
+`analysis/04_salary_model.ipynb` fits the selected histogram gradient-boosting
+model to log salary-cap share using forecast production, age, position, prior
+games/minutes, and target season. It excludes prior salary and hometown.
+Training production features are generated out-of-fold, and source-review-
+flagged salaries are excluded. The notebook saves the fitted model locally
+under `models/salary_hist_gradient_boosting/`.
+
+The earlier Ridge version scored 3.83 cap percentage points MAE versus 5.19 for
+the nearest-comp median on development data. That was a random-split result;
+the current model choice is based on the forward-in-time comparison below.
 
 ## Time-ordered salary-model comparison
 
