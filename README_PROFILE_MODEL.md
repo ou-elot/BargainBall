@@ -84,19 +84,23 @@ The earlier Ridge version scored 3.83 cap percentage points MAE versus 5.19 for
 the nearest-comp median on development data. That was a random-split result;
 the current model choice is based on the forward-in-time comparison below.
 
-## Time-ordered salary-model comparison
+## 2025 salary test and 2026 poster forecasts
 
-`analysis/05_temporal_salary_holdout.ipynb` compares Ridge, random forest, and
-histogram gradient boosting using four forward-in-time validation folds. The
-folds contain 4,435 rows. Histogram gradient boosting had the lowest weighted
-MAE (3.35 cap percentage points) and RMSE (4.74), versus Ridge at 3.73 and
-5.14. The notebook fits the selected histogram gradient-boosting model using
-eligible historical salary labels and saves it with its feature preprocessing
-under `models/salary_hist_gradient_boosting/temporal_<run-id>/`. Comparison
-tables and predictions are saved under the development run directory.
+`analysis/05_temporal_salary_holdout.ipynb` selects among Ridge, random forest,
+and histogram gradient boosting using four forward-in-time validation folds
+ending by 2024 (4,136 rows total). Histogram gradient boosting had the lowest
+weighted MAE (3.38 cap percentage points) and RMSE (4.76), versus Ridge at 3.75
+and 5.13.
 
-The reported comparison is from forward-in-time historical validation; model
-artifacts are generated locally and are not committed to the repository.
+The final test run fits profile and salary models using target seasons through
+2024, then scores all target-season 2025 rows pooled across the original split
+files. Of 447 test rows, 424 have eligible salary labels. Histogram gradient
+boosting scored 2.94 MAE and 4.25 RMSE cap percentage points; the historical
+comparable-player median scored 5.09 MAE and 7.10 RMSE on the same rows.
+The notebook also generates 2026 predictions for the poster without calculating
+2026 accuracy metrics. Predictions and test metrics are saved under the
+development run directory; the fitted model is saved locally under
+`models/salary_hist_gradient_boosting/temporal_<run-id>/`.
 
 ## Reproduce
 

@@ -1,3 +1,3 @@
 method,rows,mae_cap_percentage_points,median_absolute_error_cap_points,rmse_cap_percentage_points
-HistGradientBoosting salary model,55,2.644742666382025,1.787372488897818,3.588608251707167
-Historical-comp median,55,4.263590519257754,3.6715393351498053,5.74943743513354
+HistGradientBoosting salary model (all verified test salaries),424,2.9411783590958507,1.8623476441631488,4.252575247331587
+Historical-comp median (rows with eligible comps),424,5.0930910071903615,3.527964953632088,7.099026315252795
