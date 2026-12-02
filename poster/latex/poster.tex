@@ -1,0 +1,179 @@
+\documentclass[final,t]{beamer}
+
+% CS230 poster: 30 x 20 inches, landscape (20 x 30 inches in the venue guide).
+\usepackage[size=custom,width=76.2,height=50.8,scale=1.0,orientation=landscape]{beamerposter}
+\usetheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\definecolor{Navy}{HTML}{17324D}
+\definecolor{Blue}{HTML}{1B557A}
+\definecolor{Teal}{HTML}{168D88}
+\definecolor{Orange}{HTML}{E8793D}
+\definecolor{Paper}{HTML}{F5F3ED}
+\definecolor{PaleBlue}{HTML}{E8F1F5}
+\definecolor{PaleTeal}{HTML}{E7F4F0}
+\definecolor{Muted}{HTML}{526579}
+
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{block title}{fg=white,bg=Navy}
+\setbeamercolor{block body}{fg=Navy,bg=white}
+\setbeamercolor{title}{fg=white,bg=Navy}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{institute}{fg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=1.45cm,text margin right=1.45cm}
+\setbeamerfont{title}{size=\fontsize{76}{84}\selectfont,series=\bfseries}
+\setbeamerfont{author}{size=\fontsize{31}{37}\selectfont}
+\setbeamerfont{institute}{size=\fontsize{24}{29}\selectfont}
+\setbeamerfont{block title}{size=\fontsize{34}{40}\selectfont,series=\bfseries}
+\setbeamerfont{block body}{size=\fontsize{23}{29}\selectfont}
+\setlength{\parskip}{0.35em}
+\graphicspath{{../figures/}}
+
+\title{More Ball for Your Buck}
+\author{\underline{Elliott Ou}}
+\institute{Stanford University \quad\textbar\quad CS230 Project Poster \quad\textbar\quad \href{mailto:elliotto@stanford.edu}{elliotto@stanford.edu}}
+
+\begin{document}
+\begin{frame}[t]
+
+\begin{beamercolorbox}[wd=\linewidth,sep=1.0cm,rounded=true]{title}
+  \centering
+  {\usebeamerfont{title}\inserttitle}\\[0.25cm]
+  {\fontsize{35}{42}\selectfont Forecasting next-season NBA player profiles to explore potential salary value}\\[0.32cm]
+  {\usebeamerfont{author}\insertauthor}\\[0.15cm]
+  {\usebeamerfont{institute}\insertinstitute}
+\end{beamercolorbox}
+
+\vspace{0.45cm}
+\begin{beamercolorbox}[wd=\linewidth,sep=0.48cm,rounded=true]{block body}
+  \centering
+  {\fontsize{29}{35}\selectfont\bfseries
+   A shared model beats prior-season persistence on profile error; histogram gradient boosting beats historical comps on the 2025 salary test.}
+\end{beamercolorbox}
+\vspace{0.35cm}
+
+\begin{columns}[T,totalwidth=\linewidth]
+
+% LEFT COLUMN
+\begin{column}{.315\linewidth}
+\begin{block}{1 \quad Decision problem}
+NBA teams must estimate what a player may contribute next season—not only what they produced last year—and compare that forecast with contract cost. We build a transparent forecasting and salary-context pipeline to surface possible value; it is not an automated contract decision.
+
+\vspace{0.25cm}
+\textbf{Research question.} Can a shared neural network improve next-season player-profile forecasts over simply carrying last season forward, and do those forecasts help estimate salary-cap share?
+\end{block}
+
+\begin{block}{2 \quad Data}
+\begin{itemize}
+  \item \textbf{11,272} consecutive-season player examples from NBA regular seasons, 1996--97 through 2025--26.
+  \item \textbf{22 inputs:} age, playing time, box-score and advanced statistics, plus position indicators.
+  \item \textbf{16 next-season targets:} impact, rate/efficiency statistics, and total minutes.
+  \item Random split: \textbf{7,890 train / 1,691 development / 1,691 test} (70/15/15; seed 42).
+  \item Salary and player identifiers are not model inputs. Missing inputs use training medians; missing labels are masked, not imputed.
+\end{itemize}
+\end{block}
+
+\begin{block}{3 \quad Evaluation design}
+\begin{itemize}
+  \item Select architecture and checkpoints on development data.
+  \item Compare the shared model with prior-season persistence.
+  \item Select the salary model using forward-in-time validation through 2024.
+  \item Fit through 2024; evaluate on all target-season 2025 rows across the original splits.
+  \item Generate 2026 forecasts for poster presentation.
+\end{itemize}
+\vspace{0.2cm}
+\colorbox{PaleBlue}{\parbox{0.95\linewidth}{\textbf{Test design:} the salary model and all performance-profile transforms use outcomes through 2024; target-season 2025 is reserved for final scoring.}}
+\end{block}
+\end{column}
+
+% CENTER COLUMN
+\begin{column}{.335\linewidth}
+\begin{block}{4 \quad Shared profile model}
+\centering
+\begin{tikzpicture}[
+  node distance=0.46cm,
+  stage/.style={draw=Navy,fill=PaleBlue,rounded corners=7pt,minimum height=1.35cm,text width=4.2cm,align=center,font=\bfseries\large},
+  arrow/.style={-{Stealth[length=5mm]},line width=1.7pt,color=Orange}
+]
+\node[stage] (inputs) {22 prior-season\\features};
+\node[stage,right=of inputs] (mlp) {Shared MLP\\64 $\rightarrow$ 32};
+\node[stage,right=of mlp] (outputs) {16 next-season\\forecasts};
+\draw[arrow] (inputs) -- (mlp);
+\draw[arrow] (mlp) -- (outputs);
+\end{tikzpicture}
+
+\vspace{0.3cm}
+\begin{itemize}
+  \item ReLU hidden layers, dropout, He initialization, and Adam optimization.
+  \item Masked task-balanced loss: compute each target’s MSE over observed labels, then average across targets; add L2 regularization.
+  \item PCA uses 13 jointly observed skill/efficiency targets; excludes minutes and salary.
+\end{itemize}
+\end{block}
+
+\begin{block}{5 \quad Profile forecast}
+\centering
+\includegraphics[width=0.94\linewidth]{profile_rmse.pdf}
+
+\vspace{0.15cm}
+Nine training-fitted principal components retain \textbf{96.03\%} of skill-profile variance. On 1,689 complete development profiles, model coordinate RMSE is \textbf{0.893} versus \textbf{0.971} for persistence (about 8.1\% lower).
+\end{block}
+
+\begin{block}{6 \quad Core target errors}
+\centering
+\includegraphics[width=0.94\linewidth]{target_improvement.pdf}
+
+\vspace{0.1cm}
+RMSE reduction relative to persistence on development data. Target-specific errors use different units and should not be compared directly.
+\end{block}
+\end{column}
+
+% RIGHT COLUMN
+\begin{column}{.315\linewidth}
+\begin{block}{7 \quad Salary-cap-share comparison}
+Forecasts, age, position, prior games/minutes, and target season feed a histogram gradient-boosting model of log salary-cap share. Prior salary is excluded; salary rows flagged for source review are excluded from fitting.
+
+\vspace{0.2cm}
+\centering
+\includegraphics[width=0.97\linewidth]{salary_test_errors.pdf}
+
+\vspace{0.12cm}
+\textbf{2025 salary test:} 424 eligible rows. The figure shows model error (predicted minus actual) for each player and its distribution. MAE is 2.94 cap points; mean signed error is -0.29. Historical-comp median MAE is 5.09.
+\end{block}
+
+\begin{block}{8 \quad Interpretation \& limitations}
+\centering
+\includegraphics[width=0.97\linewidth]{presentation_salary_pca_2026.png}
+
+\vspace{0.08cm}
+{\small 2026 presentation view: PCA profile by position group; colors show salary relative to the gradient-boosting estimate.}
+\begin{itemize}
+  \item The 2026 PCA view is for presentation; it is not used for 2025 test scoring.
+  \item Salary estimates describe observed market patterns; they are not causal “fair value.”
+\end{itemize}
+\end{block}
+
+\begin{block}{9 \quad Take-home}
+\textbf{A shared, masked multi-output model improves next-season profile forecasts over persistence.} The 2025 test favors histogram gradient boosting over the historical-comp median for salary estimation; 2026 projections provide a player-level poster illustration.
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.18cm}
+\begin{beamercolorbox}[wd=\linewidth,sep=0.32cm,rounded=true]{block body}
+\fontsize{14}{17}\selectfont
+\textbf{Selected sources:} Datta, NBA Stats (2026) [1]; SportsDataverse NBA season statistics (2026) [2]; salary archives: Mill [3], Lauton [4], Vibhakar [5], Webb [6], and MrBridge [7]; Lautier (2023) [8]. Model components: He et al. (2015), Kingma \& Ba (2015). Poster design workflow: Kassis et al. (2026), \textit{Scientific Agent Skills}, arXiv:2609.00065v2.
+\quad\textbf{Data note:} PIE and player statistics are from distinct source snapshots; full provenance and limitations are in the project report.
+\end{beamercolorbox}
+\end{frame}
+\end{document}

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Ball for Your Buck — poster draft</title>
+<style>
+  :root {
+    --ink: #14283f;
+    --muted: #526579;
+    --navy: #10263f;
+    --blue: #1b557a;
+    --teal: #168d88;
+    --orange: #e8793d;
+    --paper: #f5f3ed;
+    --card: #fffefa;
+    --line: #d9e0e2;
+    --pale-blue: #e8f1f5;
+    --pale-teal: #e7f4f0;
+    --pale-orange: #fff0e4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #dce3e6; color: var(--ink); font-family: Inter, Aptos, "Segoe UI", Arial, sans-serif; }
+  .poster {
+    width: 30in; height: 20in; margin: 22px auto; padding: .48in .58in .38in;
+    background: var(--paper); overflow: hidden; position: relative;
+    box-shadow: 0 18px 55px #14283f35; display: flex; flex-direction: column; gap: .22in;
+  }
+  .hero {
+    min-height: 2.65in; padding: .32in .42in .30in; border-radius: 19px;
+    color: #fff; position: relative; overflow: hidden;
+    background: linear-gradient(112deg, #10263f 0%, #173c5c 68%, #176b72 100%);
+  }
+  .hero:after {
+    content: ""; position: absolute; width: 5in; height: 5in; border: 2px solid #ffffff18;
+    border-radius: 50%; right: 1.6in; top: -.95in; box-shadow: 0 0 0 .35in #ffffff08, 0 0 0 .75in #ffffff05;
+  }
+  .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 14pt; font-weight: 800; color: #a8d8d3; }
+  h1 { margin: .10in 0 .06in; font-size: 42pt; letter-spacing: -.035em; line-height: 1; max-width: 20in; }
+  .subtitle { font-size: 20pt; line-height: 1.25; color: #dce8ef; max-width: 20in; }
+  .byline { margin-top: .19in; color: #c3d4df; font-size: 13pt; letter-spacing: .02em; }
+  .hero-tag { position: absolute; z-index: 1; right: .42in; top: .38in; border: 1px solid #ffffff60; border-radius: 50px; padding: .10in .18in; font-size: 12pt; letter-spacing: .1em; text-transform: uppercase; }
+  .takeaway { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .22in; padding: .18in .28in; background: var(--card); border: 1px solid var(--line); border-left: 8px solid var(--orange); border-radius: 12px; }
+  .takeaway .claim { font-size: 18pt; line-height: 1.2; font-weight: 750; }
+  .takeaway .arrow { color: var(--orange); font-size: 25pt; font-weight: 800; }
+  .takeaway .claim:last-child { color: var(--blue); }
+  .grid { display: grid; grid-template-columns: .96fr 1.12fr 1fr; gap: .22in; flex: 1; min-height: 0; }
+  .column { display: flex; flex-direction: column; gap: .18in; min-height: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: .22in .25in; }
+  h2 { display: flex; align-items: center; gap: .11in; font-size: 18pt; line-height: 1; margin: 0 0 .17in; letter-spacing: -.015em; color: var(--navy); }
+  h2 .num { font-size: 11pt; color: white; background: var(--teal); width: .29in; height: .29in; display: inline-grid; place-items: center; border-radius: 50%; flex: none; }
+  p { margin: 0 0 .12in; font-size: 13pt; line-height: 1.34; color: var(--muted); }
+  ul { padding-left: .2in; margin: .05in 0 0; }
+  li { margin: 0 0 .09in; font-size: 12.7pt; line-height: 1.29; color: var(--muted); }
+  strong { color: var(--ink); }
+  .stat-row { display: grid; grid-template-columns: repeat(2,1fr); gap: .12in; margin-top: .14in; }
+  .stat { padding: .13in .15in; border-radius: 9px; background: var(--pale-blue); }
+  .stat.teal { background: var(--pale-teal); }
+  .stat.orange { background: var(--pale-orange); }
+  .stat b { display: block; font-size: 22pt; line-height: 1.03; color: var(--navy); }
+  .stat span { display: block; margin-top: .06in; font-size: 10.3pt; color: var(--muted); line-height: 1.18; }
+  .pipeline { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .07in; align-items: stretch; margin: .16in 0 .11in; }
+  .step { background: var(--pale-blue); border-radius: 9px; padding: .14in .09in; text-align: center; display: flex; flex-direction: column; justify-content: center; min-height: .87in; }
+  .step b { font-size: 12pt; color: var(--navy); line-height: 1.15; }
+  .step small { margin-top: .06in; color: var(--muted); font-size: 9.3pt; line-height: 1.12; }
+  .pipe-arrow { align-self: center; color: var(--orange); font-size: 17pt; font-weight: 800; }
+  .loss { border-left: 3px solid var(--teal); padding: .08in .13in; background: #f1f8f5; color: var(--ink); font-size: 11pt; line-height: 1.3; border-radius: 0 7px 7px 0; }
+  .chart-title { font-size: 11pt; font-weight: 750; color: var(--navy); margin: .07in 0 .10in; }
+  .poster-figure { display: block; width: 100%; height: auto; margin: .08in auto .12in; }
+  .bars { display: grid; gap: .13in; }
+  .bar-row { display: grid; grid-template-columns: 1.26in 1fr .68in; gap: .10in; align-items: center; }
+  .bar-label { font-size: 10.8pt; color: var(--muted); }
+  .bar-track { height: .22in; border-radius: 30px; background: #e9edef; overflow: hidden; }
+  .bar { height: 100%; border-radius: 30px; background: var(--blue); }
+  .bar.orange { background: var(--orange); }
+  .bar.teal { background: var(--teal); }
+  .bar-value { font-size: 10.5pt; font-weight: 800; text-align: right; color: var(--ink); }
+  .legend { display: flex; gap: .18in; margin: .12in 0 .03in; font-size: 9.7pt; color: var(--muted); }
+  .dot { display: inline-block; width: .11in; height: .11in; border-radius: 50%; margin-right: .05in; vertical-align: 0; }
+  .callout { padding: .14in .16in; border-radius: 9px; background: var(--pale-orange); font-size: 12pt; line-height: 1.28; color: var(--ink); }
+  .callout b { color: #9c4b22; }
+  .small-note { font-size: 9.6pt; color: #637586; line-height: 1.28; }
+  .footer { display: flex; justify-content: space-between; gap: .3in; border-top: 1px solid #ccd5d8; padding-top: .10in; font-size: 9.4pt; line-height: 1.25; color: #637586; }
+  .footer .refs { max-width: 75%; }
+  .footer .brand { color: var(--blue); font-weight: 800; white-space: nowrap; }
+  .pill { display: inline-block; padding: .045in .09in; border-radius: 30px; background: var(--pale-teal); color: #146d68; font-size: 9.5pt; font-weight: 800; margin: 0 .04in .04in 0; }
+  @media screen and (max-width: 1000px) {
+    .poster { transform-origin: top left; margin: 0; }
+  }
+  @page { size: 30in 20in; margin: 0; }
+  @media print {
+    html, body { width: 30in; height: 20in; background: white; }
+    .poster { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+  <header class="hero">
+    <div class="hero-tag">CS230 · Project Poster · Draft</div>
+    <div class="eyebrow">Machine learning for basketball decision support</div>
+    <h1>MORE BALL FOR YOUR BUCK</h1>
+    <div class="subtitle">Forecasting next-season NBA player profiles to explore potential salary value</div>
+    <div class="byline">Elliott Ou &nbsp;·&nbsp; Stanford University</div>
+  </header>
+
+  <section class="takeaway" aria-label="Key takeaway">
+    <div class="claim">One shared model forecasts a 16-metric player profile and beats persistence on profile-space error.</div>
+    <div class="arrow">→</div>
+    <div class="claim">On the 2025 test set, salary MAE was 2.94 vs. 5.09 cap points for historical comps.</div>
+  </section>
+
+  <section class="grid">
+    <div class="column">
+      <article class="card">
+        <h2><span class="num">1</span> The decision problem</h2>
+        <p>Teams must assess more than last season’s box score: <strong>what might a player contribute next season, and how does that projection compare with salary?</strong></p>
+        <ul>
+          <li>Forecasting production is noisy, especially for low-minute and changing-role players.</li>
+          <li>Salary is a market outcome—not a direct measure of future contribution.</li>
+          <li>Goal: build a transparent forecasting and comparison pipeline, not an automated contract decision.</li>
+        </ul>
+        <div class="stat-row">
+          <div class="stat"><b>11,272</b><span>consecutive-season player examples<br>1996–97 to 2025–26</span></div>
+          <div class="stat teal"><b>22 → 16</b><span>prior-season inputs to next-season targets</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">2</span> Data &amp; evaluation</h2>
+        <ul>
+          <li>Regular-season player statistics matched across consecutive seasons; traded players use combined season totals.</li>
+          <li>The salary model was fit on target seasons through 2024 and evaluated on target season 2025.</li>
+          <li>Inputs: age, minutes, box-score and advanced stats, plus position indicators. Salary and IDs are not model inputs.</li>
+          <li>Missing inputs use training medians; missing labels are masked, not imputed.</li>
+        </ul>
+        <div class="callout"><b>Test design:</b> salary-model settings were selected using forward-in-time validation through 2024; 2025 was reserved for final scoring.</div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">3</span> Why this is useful</h2>
+        <p>Player profiles connect forecast skill to comparable historical players. Salary-cap share offers context for a later, separately fitted value benchmark.</p>
+        <div>
+          <span class="pill">Forecast first</span>
+          <span class="pill">Compare second</span>
+          <span class="pill">No salary leakage</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="column">
+      <article class="card">
+        <h2><span class="num">4</span> Shared profile model</h2>
+        <p>A single NumPy multilayer perceptron learns related outcomes jointly, while each target contributes only where its label is observed.</p>
+        <div class="pipeline" aria-label="Model pipeline">
+          <div class="step"><b>22 season features</b><small>standardized using training statistics</small></div>
+          <div class="pipe-arrow">›</div>
+          <div class="step"><b>Shared MLP</b><small>64 → 32 hidden units · ReLU · dropout</small></div>
+          <div class="pipe-arrow">›</div>
+          <div class="step"><b>16 forecasts</b><small>rates, impact, efficiency &amp; minutes</small></div>
+        </div>
+        <div class="loss"><strong>Training objective:</strong> average the observed-label MSE within each target, then average across targets; add L2 regularization. This prevents high-scale targets from dominating.</div>
+        <div class="stat-row">
+          <div class="stat teal"><b>9 PCs</b><span>capture 96.03% of variance in the 13-target skill profile</span></div>
+          <div class="stat"><b>0.893</b><span>development PCA-coordinate RMSE<br>vs. 0.971 persistence</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">5</span> Profile forecast result</h2>
+        <p>The PCA profile error is lower than a prior-season persistence profile on the development split.</p>
+        <div class="chart-title">PCA-coordinate RMSE · lower is better</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">Shared MLP</div><div class="bar-track"><div class="bar teal" style="width:89.3%"></div></div><div class="bar-value">0.893</div></div>
+          <div class="bar-row"><div class="bar-label">Persistence</div><div class="bar-track"><div class="bar orange" style="width:97.1%"></div></div><div class="bar-value">0.971</div></div>
+        </div>
+        <p class="small-note" style="margin-top:.14in">About 8.1% lower coordinate RMSE. PCA is fit on jointly observed training outcomes; minutes and salary are excluded from similarity.</p>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">6</span> What the model learns</h2>
+        <p>Against persistence, the shared model lowers development RMSE for core production targets:</p>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">PIE</div><div class="bar-track"><div class="bar teal" style="width:83.5%"></div></div><div class="bar-value">20.9%</div></div>
+          <div class="bar-row"><div class="bar-label">WS/48</div><div class="bar-track"><div class="bar teal" style="width:55.8%"></div></div><div class="bar-value">13.9%</div></div>
+          <div class="bar-row"><div class="bar-label">BPM</div><div class="bar-track"><div class="bar teal" style="width:59.7%"></div></div><div class="bar-value">14.9%</div></div>
+          <div class="bar-row"><div class="bar-label">Minutes</div><div class="bar-track"><div class="bar teal" style="width:46.5%"></div></div><div class="bar-value">11.6%</div></div>
+        </div>
+        <p class="small-note" style="margin-top:.12in">Relative RMSE reduction vs. persistence; metrics remain target-specific and are not directly comparable across units.</p>
+      </article>
+    </div>
+
+    <div class="column">
+      <article class="card">
+        <h2><span class="num">7</span> From forecasts to salary context</h2>
+        <ul>
+          <li>Forecasted production and player context feed a histogram gradient-boosting model of log salary-cap share.</li>
+          <li>Training production features are generated out-of-fold; source-review-flagged salaries are excluded.</li>
+          <li>Compare predicted cap share with a historical-comp median baseline.</li>
+        </ul>
+        <div class="chart-title">2025 test · salary MAE (cap percentage points)</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">Gradient boosting</div><div class="bar-track"><div class="bar teal" style="width:49%"></div></div><div class="bar-value">2.94</div></div>
+          <div class="bar-row"><div class="bar-label">Comp median</div><div class="bar-track"><div class="bar orange" style="width:85%"></div></div><div class="bar-value">5.09</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat orange"><b>424</b><span>verified 2025 test salaries</span></div>
+          <div class="stat teal"><b>42%</b><span>lower MAE than the comp median</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">8</span> Reading the result responsibly</h2>
+        <img class="poster-figure" src="figures/presentation_salary_pca_2026.png" alt="2026 player PCA by position group, colored by salary relative to the histogram gradient-boosting estimate">
+        <p class="small-note">2026 presentation view: salary residual relative to the gradient-boosting estimate; colors use a ±5 cap-point band.</p>
+        <ul style="margin-top:.13in">
+          <li>For the 2025 test, profile and salary-model fitting used target seasons through 2024.</li>
+          <li>2026 estimates are presentation forecasts; no accuracy metrics are calculated for them.</li>
+          <li>Salary estimates describe observed market patterns; they are not causal “fair value.”</li>
+          <li>Residuals above or below the estimate do not prove a contract is over- or under-valued.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">9</span> Take-home</h2>
+        <p><strong>A shared, masked multi-output model improves next-season profile forecasts over persistence.</strong> On the 2025 test, the selected salary model had lower error than the historical-comp median. The 2026 PCA view shows salary residual patterns by position group.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="refs"><strong>Data &amp; references:</strong> Basketball-Reference player statistics (Datta, 2026); NBA PIE from SportsDataverse; salary archives documented in the project report. Methods: shared MLP with masked task-balanced loss; training-fitted PCA. See project report for full source citations and limitations.</div>
+    <div class="brand">BARGAINBALL &nbsp;·&nbsp; CS230</div>
+  </footer>
+</main>
+</body>
+</html>

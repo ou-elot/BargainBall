@@ -28,6 +28,26 @@ GAP_GROUPS = [
 ]
 COLORS = ["#d76b45", "#9aa3ad", "#287c8e", "#c7cbd1"]
 LABEL_COUNT_PER_DIRECTION = 3
+LABEL_OFFSETS = {
+    "Jalen Green": (20, 16),
+    "Jalen Suggs": (-78, 24),
+    "Immanuel Quickley": (12, -32),
+    "Jalen Williams": (12, -28),
+    "Cam Thomas": (18, 48),
+    "Russell Westbrook": (-104, 4),
+    "Paul George": (-110, -26),
+    "Evan Mobley": (12, 30),
+    "Lauri Markkanen": (-104, -42),
+    "Miles Bridges": (14, -38),
+    "Cameron Johnson": (14, 38),
+    "DeMar DeRozan": (12, -38),
+    "Alperen Şengün": (14, -30),
+    "Deandre Ayton": (-86, 22),
+    "Nic Claxton": (14, -36),
+    "Walker Kessler": (14, 28),
+    "Ivica Zubac": (14, 30),
+    "Jakob Poeltl": (-92, -28),
+}
 
 
 def main():
@@ -95,15 +115,8 @@ def main():
                 zorder=2,
             )
         group_labels = labels[labels.position_group.eq(group)]
-        direction_counts = {"Above estimate": 0, "Below estimate": 0}
-        label_offsets = {
-            "Above estimate": [(8, 12), (8, -18), (-64, 12)],
-            "Below estimate": [(8, -18), (-64, 12), (8, 22)],
-        }
         for _, row in group_labels.iterrows():
             accent = "#b45309" if row.gap_direction == "Above estimate" else "#1d4ed8"
-            label_index = direction_counts[row.gap_direction]
-            direction_counts[row.gap_direction] += 1
             axis.scatter(
                 [row.pca_pc1],
                 [row.pca_pc2],
@@ -116,7 +129,7 @@ def main():
             axis.annotate(
                 row.player,
                 (row.pca_pc1, row.pca_pc2),
-                xytext=label_offsets[row.gap_direction][label_index],
+                xytext=LABEL_OFFSETS.get(row.player, (9, 12)),
                 textcoords="offset points",
                 fontsize=7,
                 color=accent,
