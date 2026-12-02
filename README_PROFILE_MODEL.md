@@ -17,6 +17,13 @@ but are omitted from PCA because they are undefined for players with no
 attempts. Minutes are predicted by the shared model but excluded from skill
 similarity; salary is displayed only as optional context.
 
+The training notebook now uses the project's NumPy `ManualPCA` implementation
+(`manual_pca.py`) rather than scikit-learn PCA. It uses SVD, selects enough
+components to reach the requested training-variance threshold, and is validated
+against scikit-learn on the 7,873 complete training profiles. Salary models use
+scikit-learn; the current time-validated estimator is histogram gradient
+boosting.
+
 To calculate a comp-based market reference from those neighbors, use the
 comp-salary section in notebook 03. For each query it reports the median
 salary-cap share and 25th–75th percentile range among the nearest historical
@@ -64,9 +71,9 @@ Detailed results are saved in
 The saved sensitivity comparison and the legacy architecture experiment
 summaries are reviewed together in `analysis/06_model_experiments.ipynb`.
 
-## Experimental salary model
+## Earlier salary-model experiment
 
-`analysis/04_salary_model.ipynb` fits a small Ridge regression to log
+`analysis/04_salary_model.ipynb` fits an earlier Ridge regression to log
 salary-cap share using forecast production, age, position, prior games/minutes,
 and target season. It excludes prior salary and hometown. Training production
 features are generated out-of-fold; source-review-flagged salaries are
@@ -77,23 +84,19 @@ future-season test. The OOF folds are random, so a time-ordered backtest is
 needed before treating the improvement as evidence of future performance.
 The test split was not loaded.
 
-## 2026 salary holdout
+## Time-ordered salary-model comparison
 
-`analysis/05_temporal_salary_holdout.ipynb` now fits using target seasons
-through 2025 and evaluates only target season 2026. It retrains the profile
-forecaster using earlier outcomes, uses expanding time-causal forecasts for
-salary-model fitting, and rebuilds the PCA basis and historical comp pool from
-pre-2026 profiles. On 55 eligible 2026 development rows, Ridge MAE was 3.28
-cap percentage points (RMSE 4.33), versus 4.26 (RMSE 5.75) for the
-historical-comp median. The 2026 rows were excluded from fitting. This is a
-chronological backtest, but not a fresh blind test because 2026 development
-results were examined previously. The historical test split was not loaded.
-Predictions, metrics, and the retrained model are saved under the current
-development run directory and `models/numpy_salary_ridge/temporal_<run-id>/`.
+`analysis/05_temporal_salary_holdout.ipynb` compares Ridge, random forest, and
+histogram gradient boosting using four forward-in-time validation folds. The
+folds contain 4,435 rows. Histogram gradient boosting had the lowest weighted
+MAE (3.35 cap percentage points) and RMSE (4.74), versus Ridge at 3.73 and
+5.14. The notebook fits the selected histogram gradient-boosting model using
+eligible historical salary labels and saves it with its feature preprocessing
+under `models/salary_hist_gradient_boosting/temporal_<run-id>/`. Comparison
+tables and predictions are saved under the development run directory.
 
-This is development-set evidence, not independent test confirmation. The
-historical test split was not loaded for this run, but was examined earlier in
-the project, so it should not be presented as a pristine holdout.
+The reported comparison is from forward-in-time historical validation; model
+artifacts are generated locally and are not committed to the repository.
 
 ## Reproduce
 
