@@ -41,14 +41,11 @@ comparisons use the training/development split only. See
 ## Project contents
 
 - `analysis/01_data_preparation.ipynb` through
-  `analysis/08_optional_exploratory_analyses.ipynb`: ordered notebook workflow for data
-  preparation, primary model training, diagnostics and comps, salary modeling,
-  temporal holdout, model experiments, source verification, PCA feature audits,
-  and optional salary-value, player-comp, and clustering analyses. The current
-  profile model can be trained in notebook 02, and saved results and experiment
-  comparisons are visualized inline. Expensive or file-writing experiments are
-  opt-in. Notebook variables use camelCase and concise comments.
-- `milestone/`: report source, references, figure, and generated PDF.
+  `analysis/09_shared_architecture_depth_width.ipynb`: ordered notebooks for
+  data preparation, the 16-output profile model, diagnostics, salary modeling,
+  temporal evaluation, audits, optional exploratory work, and the latest
+  shared-network architecture sweep. Notebook 09 records and can rerun the
+  development-only depth/width comparisons; it does not use the test split.
 - `milestone/`: report source, references, figures, and compiled PDF.
 - `data/raw/download_manifest.json` and `data/raw/salary_cap_history.csv`:
   source metadata and salary-cap history.
@@ -56,8 +53,6 @@ comparisons use the training/development split only. See
   `results/development/multitask_profile/20261126_134225_952836/`. Raw and
   processed datasets, checkpoints, and player-level prediction/neighbor files
   remain out of this portfolio repository.
-- `data/raw/salary_cap_history.csv`: target-season salary-cap values used for
-  nominal salary-share normalization, sourced from Basketball-Reference.
 
 ## Salary-cap normalization
 
@@ -86,8 +81,8 @@ from this primary comparison, not imputed. Outputs are in
 contract-value estimates or independent test results; the test split was not
 loaded.
 
-PCA profiles, salary-aware clusters, and player-comparison scripts remain as
-optional exploratory work. They are not part of the active neural-network
+PCA profiles, salary-aware clusters, and player comparisons remain optional
+exploratory work. They are not part of the active neural-network
 training path; the player-comparison prototype did not outperform persistence
 consistently on the development split.
 

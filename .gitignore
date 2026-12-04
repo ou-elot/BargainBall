@@ -27,3 +27,7 @@ milestone/milestone_overleaf.zip
 .idea/
 Thumbs.db
 .DS_Store
+
+# Local coding-agent resources
+.agents/
+skills-lock.json

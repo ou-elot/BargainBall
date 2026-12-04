@@ -65,8 +65,8 @@ def main() -> None:
     figure.savefig(OUTPUT_DIR / "temporal_salary_test_2025_errors.png", dpi=220, bbox_inches="tight")
     figure.savefig(OUTPUT_DIR / "temporal_salary_test_2025_errors.pdf", bbox_inches="tight")
     plt.close(figure)
-    print(f"Test rows plotted: {len(table)}; MAE: {mae:.2f} pp; mean error: {bias:+.2f} pp")
-    print(f"Saved report figures under: {OUTPUT_DIR}")
+    print("Test rows plotted: " + str(len(table)) + "; MAE: " + format(mae, ".2f") + " pp; mean error: " + format(bias, "+.2f") + " pp")
+    print("Saved report figures under: " + str(OUTPUT_DIR))
 
 
 if __name__ == "__main__":

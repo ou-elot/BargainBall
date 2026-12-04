@@ -198,8 +198,8 @@ document.querySelectorAll('.dot').forEach(dot => {{
 """
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(html, encoding="utf-8")
-    print(f"Saved interactive plot: {OUTPUT}")
-    print(f"Players shown: {len(table)}; salary verified: {int(table.salary_verified.sum())}")
+    print("Saved interactive plot: " + str(OUTPUT))
+    print("Players shown: " + str(len(table)) + "; salary verified: " + str(int(table.salary_verified.sum())))
 
 
 if __name__ == "__main__":

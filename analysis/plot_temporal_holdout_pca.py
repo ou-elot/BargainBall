@@ -22,7 +22,7 @@ POSITION_GROUPS = {
 GAP_THRESHOLD_PP = 5.0
 GAP_GROUPS = [
     "Salary > estimate by 5+ pp",
-    "Within ±5 pp of estimate",
+    "Within 5 pp of estimate",
     "Salary < estimate by 5+ pp",
     "Missing / flagged",
 ]
@@ -41,7 +41,7 @@ LABEL_OFFSETS = {
     "Miles Bridges": (14, -38),
     "Cameron Johnson": (14, 38),
     "DeMar DeRozan": (12, -38),
-    "Alperen Şengün": (14, -30),
+    "Alperen \u015eeng\u00fcn": (14, -30),
     "Deandre Ayton": (-86, 22),
     "Nic Claxton": (14, -36),
     "Walker Kessler": (14, 28),
@@ -147,42 +147,28 @@ def main():
             "players": len(rows),
             "salary_verified": int(rows.salary_verified.sum()),
         }
-        axis.set_title(f"{group} · {len(rows)} players", weight="bold")
-        axis.set_xlabel("Holdout PCA component 1")
+        axis.set_title(f"{group}: {len(rows)} players", weight="bold")
+        axis.set_xlabel("Principal component 1")
         axis.grid(alpha=0.16)
         axis.spines[["top", "right"]].set_visible(False)
-    axes[0].set_ylabel("Holdout PCA component 2")
+    axes[0].set_ylabel("Principal component 2")
 
     legend = [
         Line2D(
             [0], [0], marker="o", linestyle="none", color=color,
             markeredgecolor="white", markersize=8, label=label,
         )
-        for label, color in zip(GAP_GROUPS, COLORS)
+        for label, color in zip(GAP_GROUPS[:3], COLORS[:3])
     ]
-    legend.extend(
-        [
-            Line2D(
-                [0], [0], marker="o", linestyle="none", markerfacecolor="none",
-                markeredgecolor="#b45309", markeredgewidth=1.8,
-                markersize=8, label="Largest positive gaps",
-            ),
-            Line2D(
-                [0], [0], marker="o", linestyle="none", markerfacecolor="none",
-                markeredgecolor="#1d4ed8", markeredgewidth=1.8,
-                markersize=8, label="Largest negative gaps",
-            ),
-        ]
-    )
     figure.legend(
         handles=legend,
         loc="lower center",
-        ncol=6,
+        ncol=3,
         frameon=False,
         bbox_to_anchor=(0.5, 0.015),
     )
     figure.suptitle(
-        "PCA forecasts by position group · salary vs. nonlinear estimate",
+        "PCA Salary Analysis by Position Groups",
         fontsize=16,
         weight="bold",
         y=0.97,
@@ -191,11 +177,11 @@ def main():
     OUTPUT_PLOT.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(OUTPUT_PLOT, dpi=180, bbox_inches="tight")
 
-    print(f"Full 2026 target-season player rows: {len(table)}")
-    print(f"Verified 2026 salaries: {int(table.salary_verified.sum())}")
-    print(f"Salary comparison model: HistGradientBoosting ({GAP_THRESHOLD_PP:g} pp gap threshold)")
-    print(f"Role counts: {role_counts}")
-    print(f"Saved plot: {OUTPUT_PLOT}")
+    print("Full 2026 target-season player rows: " + str(len(table)))
+    print("Verified 2026 salaries: " + str(int(table.salary_verified.sum())))
+    print("Salary comparison model: HistGradientBoosting (" + format(GAP_THRESHOLD_PP, "g") + " pp gap threshold)")
+    print("Role counts: " + str(role_counts))
+    print("Saved plot: " + str(OUTPUT_PLOT))
 
 
 if __name__ == "__main__":

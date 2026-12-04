@@ -68,8 +68,11 @@ global eligibility filter would sacrifice the limited-history population for
 little overall benefit; keep those players in the training set for now.
 Detailed results are saved in
 `results/development/multitask_profile/20261125_114303_894490/`.
-The saved sensitivity comparison and the legacy architecture experiment
-summaries are reviewed together in `analysis/06_model_experiments.ipynb`.
+The saved sensitivity comparison and legacy single-target architecture
+experiments are reviewed in `analysis/06_model_experiments.ipynb`. The full
+16-output shared-network depth and width sweep is recorded in
+`analysis/09_shared_architecture_depth_width.ipynb`; it uses development data
+only and does not evaluate the test split.
 
 ## Salary model
 

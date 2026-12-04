@@ -150,4 +150,4 @@ if __name__ == "__main__":
     save_salary_backtest()
     save_salary_test_errors()
     save_presentation_pca()
-    print(f"Poster figures saved under {OUTPUT_DIR}")
+    print("Poster figures saved under " + str(OUTPUT_DIR))
