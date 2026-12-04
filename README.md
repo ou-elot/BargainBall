@@ -1,7 +1,9 @@
 # CourtVision: forecasting NBA player performance and value
 
 The CourtVision project uses prior-season player statistics to forecast next-season NBA
-performance. 
+performance. This project forecasts 16 next-season NBA statistics with a shared neural network. Then PCA supports similar-player comparisons, while a separate model estimates salary-cap share to evaluate the value of player contracts. 
+
+
 
 ## Reproduce locally
 
